@@ -1,0 +1,17 @@
+# Basura / generados
+*.log
+**/.venv/
+**/__pycache__/
+**/node_modules/
+**/generated/
+**/cache/
+**/*_thumbnails/
+# Colores generados por matugen (dependen del wallpaper de cada quien)
+**/colors.conf
+**/colorgen/
+# Secretos (por si acaso)
+*.key
+*.pem
+*secret*
+*token*
+.env

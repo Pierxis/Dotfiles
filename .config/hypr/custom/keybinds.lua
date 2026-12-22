@@ -1,0 +1,8 @@
+hl.bind("CTRL+SUPER+ALT+Slash", hl.dsp.exec_cmd("xdg-open ~/.config/hypr/custom/keybinds.lua"), {description = "Personal: Editar mis atajos"} )
+
+--##! Personal: apilar ventanas
+hl.bind("SUPER + ALT + J", hl.dsp.layout("togglesplit"), { description = "Ventana: Apilar arriba/abajo o lado a lado" })
+hl.bind("SUPER + ALT + Down", hl.dsp.layout("preselect d"), { description = "Ventana: Abrir la siguiente abajo" })
+hl.bind("SUPER + ALT + Up", hl.dsp.layout("preselect u"), { description = "Ventana: Abrir la siguiente arriba" })
+hl.bind("SUPER + ALT + Left", hl.dsp.layout("preselect l"), { description = "Ventana: Abrir la siguiente a la izquierda" })
+hl.bind("SUPER + ALT + Right", hl.dsp.layout("preselect r"), { description = "Ventana: Abrir la siguiente a la derecha" })
