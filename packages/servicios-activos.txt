@@ -1,0 +1,12 @@
+bluetooth.service
+cosmic-greeter.service
+docker.service
+getty@.service
+grub-btrfsd.service
+seatd.service
+systemd-network-generator.service
+systemd-networkd-wait-online.service
+systemd-networkd.service
+systemd-resolved.service
+systemd-timesyncd.service
+ufw.service
