@@ -1,0 +1,5 @@
+[Unit]
+Description=Guardar sesión de Hyprland (ventanas abiertas)
+[Service]
+Type=oneshot
+ExecStart=%h/.config/hypr/custom/scripts/session-save.sh

@@ -1,0 +1,8 @@
+[Unit]
+Description=Guardar sesión de Hyprland periódicamente
+[Timer]
+OnBootSec=2min
+OnUnitActiveSec=90s
+Persistent=false
+[Install]
+WantedBy=timers.target

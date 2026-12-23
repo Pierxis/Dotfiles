@@ -1,0 +1,18 @@
+# Apps que NUNCA se guardan en la sesión (juegos, lanzadores, etc.).
+# Una regla por línea. Se compara, sin distinguir mayúsculas, contra la
+# clase de la ventana y contra el comando. Admite comodines: * y ?
+# Para ver la clase de una ventana abierta:  hyprctl clients | grep class
+
+# Juegos de Steam / Proton / Wine
+steam_app_*
+*steamapps*
+*proton*
+*wine*
+*.exe*
+gamescope*
+
+# Lanzadores de juegos (quita el # para excluirlos también)
+#steam
+#lutris
+#heroic
+#*minecraft*

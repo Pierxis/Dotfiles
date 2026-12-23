@@ -11,4 +11,9 @@ for d in hypr quickshell/ii matugen fuzzel; do
         --exclude 'colors.conf' --exclude 'colorgen/' \
         "$HOME/.config/$d/" "$REPO/.config/$d/"
 done
+# Servicios de usuario propios (guardado de sesión de Hyprland)
+mkdir -p "$REPO/.config/systemd/user"
+for u in hypr-session-save.service hypr-session-save.timer; do
+    [ -f "$HOME/.config/systemd/user/$u" ] && cp -f "$HOME/.config/systemd/user/$u" "$REPO/.config/systemd/user/"
+done
 echo "Sincronizado. Revisa 'git status' y commitea."

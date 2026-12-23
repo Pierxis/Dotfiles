@@ -11,4 +11,5 @@ hl.bind("SUPER + ALT + Right", hl.dsp.layout("preselect r"), { description = "Ve
 hl.bind("SUPER + ALT + P", hl.dsp.exec_cmd("~/.config/hypr/custom/scripts/pentest-menu.sh"), { description = "Pentest: Lanzador de herramientas" })
 
 --##! Personal: restaurar sesión (reabrir apps guardadas)
-hl.bind("SUPER + ALT + O", hl.dsp.exec_cmd("~/.config/hypr/custom/scripts/session-restore.sh"), { description = "Sesión: Restaurar apps de la última sesión" })
+hl.bind("SUPER + ALT + O", hl.dsp.exec_cmd("~/.config/hypr/custom/scripts/session-restore.sh"), { description = "Sesión: Elegir apps de la última sesión para reabrir" })
+hl.bind("SUPER + ALT + K", hl.dsp.exec_cmd("~/.config/hypr/custom/scripts/session-keep.sh"), { description = "Sesión: Elegir apps que se abren en el próximo inicio" })
