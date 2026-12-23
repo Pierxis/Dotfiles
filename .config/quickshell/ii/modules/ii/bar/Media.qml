@@ -72,8 +72,17 @@ Item {
             }
         }
 
+        BarVisualizer {
+            id: barVisualizer
+            Layout.alignment: Qt.AlignVCenter
+            Layout.leftMargin: 2
+            active: Config.options.bar.media.visualizer && (root.activePlayer?.isPlaying ?? false)
+            visible: active
+            color: Appearance.colors.colPrimary
+        }
+
         StyledText {
-            visible: Config.options.bar.verbose
+            visible: Config.options.bar.verbose || Config.options.bar.media.showTitle
             width: rowLayout.width - (CircularProgress.size + rowLayout.spacing * 2)
             Layout.alignment: Qt.AlignVCenter
             Layout.fillWidth: true // Ensures the text takes up available space

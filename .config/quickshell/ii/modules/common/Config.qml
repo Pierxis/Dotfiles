@@ -169,8 +169,8 @@ Singleton {
                         property string placementStrategy: "leastBusy" // "free", "leastBusy", "mostBusy"
                         property real x: 100
                         property real y: 100
-                        property string style: "cookie"        // Options: "cookie", "digital"
-                        property string styleLocked: "cookie"  // Options: "cookie", "digital"
+                        property string style: "cookie"        // Options: "cookie", "digital", "stacked", "words", "rings", "line"
+                        property string styleLocked: "cookie"  // Options: "cookie", "digital", "stacked", "words", "rings", "line"
                         property JsonObject cookie: JsonObject {
                             property bool aiStyling: false
                             property int sides: 14
@@ -241,6 +241,14 @@ Singleton {
                 property bool showBackground: true
                 property bool verbose: true
                 property bool vertical: false
+                property JsonObject media: JsonObject {
+                    property bool visualizer: true // Barras de audio (cava) mientras suena música
+                    property int visualizerBars: 10
+                    property bool showTitle: true  // Título de la canción aunque la barra no sea "verbose"
+                }
+                property JsonObject netSpeed: JsonObject {
+                    property bool enable: true     // Velocidad de bajada/subida en la barra
+                }
                 property JsonObject resources: JsonObject {
                     property bool alwaysShowSwap: true
                     property bool alwaysShowCpu: true

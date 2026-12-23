@@ -336,6 +336,16 @@ Item { // Bar content region
                 Layout.fillHeight: true
             }
 
+            // Velocidad de red
+            Loader {
+                Layout.leftMargin: 4
+                active: Config.options.bar.netSpeed.enable && root.useShortenedForm === 0
+
+                sourceComponent: BarGroup {
+                    NetSpeed {}
+                }
+            }
+
             // Weather
             Loader {
                 Layout.leftMargin: 4

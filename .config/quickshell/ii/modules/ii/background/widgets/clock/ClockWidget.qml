@@ -20,7 +20,7 @@ AbstractBackgroundWidget {
     readonly property bool forceCenter: (GlobalStates.screenLocked && Config.options.lock.centerClock)
     readonly property bool shouldShow: (!Config.options.background.widgets.clock.showOnlyWhenLocked || GlobalStates.screenLocked)
     property bool wallpaperSafetyTriggered: false
-    needsColText: clockStyle === "digital"
+    needsColText: clockStyle !== "cookie"
     x: forceCenter ? ((root.screenWidth - root.width) / 2) : targetX
     y: forceCenter ? ((root.screenHeight - root.height) / 2) : targetY
     visibleWhenLocked: true
@@ -67,6 +67,30 @@ AbstractBackgroundWidget {
                 colText: root.colText
                 textHorizontalAlignment: root.textHorizontalAlignment
             }
+        }
+        FadeLoader {
+            anchors.horizontalCenter: parent.horizontalCenter
+            shown: root.clockStyle === "stacked" && root.shouldShow
+            fade: false
+            sourceComponent: StackedClock { colText: root.colText }
+        }
+        FadeLoader {
+            anchors.horizontalCenter: parent.horizontalCenter
+            shown: root.clockStyle === "words" && root.shouldShow
+            fade: false
+            sourceComponent: WordsClock { colText: root.colText }
+        }
+        FadeLoader {
+            anchors.horizontalCenter: parent.horizontalCenter
+            shown: root.clockStyle === "rings" && root.shouldShow
+            fade: false
+            sourceComponent: RingsClock { colText: root.colText }
+        }
+        FadeLoader {
+            anchors.horizontalCenter: parent.horizontalCenter
+            shown: root.clockStyle === "line" && root.shouldShow
+            fade: false
+            sourceComponent: LineClock { colText: root.colText }
         }
         StatusRow {
             anchors.horizontalCenter: parent.horizontalCenter

@@ -67,7 +67,7 @@ ContentPage {
             return false;
         }
 
-        readonly property bool digitalPresent: stylePresent("digital")
+        readonly property bool digitalPresent: stylePresent("digital") || stylePresent("stacked") || stylePresent("words") || stylePresent("line")
         readonly property bool cookiePresent: stylePresent("cookie")
 
         ConfigRow {
@@ -120,7 +120,8 @@ ContentPage {
             }
         }
 
-        ConfigRow {
+        ColumnLayout {
+            Layout.fillWidth: true
             ContentSubsection {
                 visible: !Config.options.background.widgets.clock.showOnlyWhenLocked
                 title: Translation.tr("Clock style")
@@ -140,14 +141,18 @@ ContentPage {
                             displayName: Translation.tr("Cookie"),
                             icon: "cookie",
                             value: "cookie"
-                        }
+                        },
+                        { displayName: "Apilado", icon: "view_agenda", value: "stacked" },
+                        { displayName: "Palabras", icon: "translate", value: "words" },
+                        { displayName: "Anillos", icon: "data_usage", value: "rings" },
+                        { displayName: "Línea", icon: "horizontal_rule", value: "line" }
                     ]
                 }
             }
 
             ContentSubsection {
                 title: Translation.tr("Clock style (locked)")
-                Layout.fillWidth: false
+                Layout.fillWidth: true
                 ConfigSelectionArray {
                     currentValue: Config.options.background.widgets.clock.styleLocked
                     onSelected: newValue => {
@@ -163,7 +168,11 @@ ContentPage {
                             displayName: Translation.tr("Cookie"),
                             icon: "cookie",
                             value: "cookie"
-                        }
+                        },
+                        { displayName: "Apilado", icon: "view_agenda", value: "stacked" },
+                        { displayName: "Palabras", icon: "translate", value: "words" },
+                        { displayName: "Anillos", icon: "data_usage", value: "rings" },
+                        { displayName: "Línea", icon: "horizontal_rule", value: "line" }
                     ]
                 }
             }
