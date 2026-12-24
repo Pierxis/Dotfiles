@@ -19,8 +19,9 @@ Scope {
     readonly property var realPlayers: MprisController.players
     readonly property var meaningfulPlayers: filterDuplicatePlayers(realPlayers)
     readonly property real osdWidth: Appearance.sizes.osdWidth
-    readonly property real widgetWidth: Appearance.sizes.mediaControlsWidth
-    readonly property real widgetHeight: Appearance.sizes.mediaControlsHeight
+    readonly property bool vinylStyle: Config.options.media.controlsStyle === "vinyl"
+    readonly property real widgetWidth: vinylStyle ? 560 : Appearance.sizes.mediaControlsWidth
+    readonly property real widgetHeight: vinylStyle ? 230 : Appearance.sizes.mediaControlsHeight
     property real popupRounding: Appearance.rounding.screenRounding - Appearance.sizes.hyprlandGapsOut + 1
     property list<real> visualizerPoints: []
 
@@ -130,13 +131,32 @@ Scope {
                     model: ScriptModel {
                         values: root.meaningfulPlayers
                     }
-                    delegate: PlayerControl {
+                    delegate: Loader {
+                        id: playerLoader
                         required property MprisPlayer modelData
-                        player: modelData
-                        visualizerPoints: root.visualizerPoints
-                        implicitWidth: root.widgetWidth
-                        implicitHeight: root.widgetHeight
-                        radius: root.popupRounding
+                        Layout.preferredWidth: root.widgetWidth
+                        Layout.preferredHeight: root.widgetHeight
+                        sourceComponent: root.vinylStyle ? vinylComp : classicComp
+                        Component {
+                            id: classicComp
+                            PlayerControl {
+                                player: playerLoader.modelData
+                                visualizerPoints: root.visualizerPoints
+                                implicitWidth: root.widgetWidth
+                                implicitHeight: root.widgetHeight
+                                radius: root.popupRounding
+                            }
+                        }
+                        Component {
+                            id: vinylComp
+                            VinylPlayerControl {
+                                player: playerLoader.modelData
+                                visualizerPoints: root.visualizerPoints
+                                implicitWidth: root.widgetWidth
+                                implicitHeight: root.widgetHeight
+                                radius: root.popupRounding
+                            }
+                        }
                     }
                 }
 

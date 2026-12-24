@@ -8,6 +8,25 @@ ContentPage {
     forceWidth: true
 
     ContentSection {
+        icon: "music_note"
+        title: "Controles de música (Super+M)"
+
+        ContentSubsection {
+            title: "Estilo del panel"
+            ConfigSelectionArray {
+                currentValue: Config.options.media.controlsStyle
+                onSelected: newValue => {
+                    Config.options.media.controlsStyle = newValue;
+                }
+                options: [
+                    { displayName: "Vinilo", icon: "album", value: "vinyl" },
+                    { displayName: "Clásico", icon: "music_note", value: "classic" }
+                ]
+            }
+        }
+    }
+
+    ContentSection {
         icon: "keyboard"
         title: Translation.tr("Cheat sheet")
 

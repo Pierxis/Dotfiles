@@ -401,6 +401,7 @@ Singleton {
             property JsonObject media: JsonObject {
                 // Attempt to remove dupes (the aggregator playerctl one and browsers' native ones when there's plasma browser integration)
                 property bool filterDuplicatePlayers: true
+                property string controlsStyle: "vinyl" // Panel Super+M. Options: "classic", "vinyl"
             }
 
             property JsonObject networking: JsonObject {
